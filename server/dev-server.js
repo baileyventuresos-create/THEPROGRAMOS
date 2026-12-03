@@ -1,12 +1,13 @@
 /* THE PROGRAM OS — Development-only assessment server
  * server/dev-server.js
  *
- * Serves the static prototype (index.html, THE PROGRAM OS.html and its
- * scripts) on localhost and hosts the assessment workflow API behind
- * it, so the Phase 2 UI wiring can be exercised end to end with
+ * Serves the static site (index.html public homepage, app.html
+ * authenticated application entry, THE PROGRAM OS.html and its
+ * scripts) on localhost and hosts the assessment workflow API behind it, so the Phase 2 UI wiring can be exercised end to end with
  * SYNTHETIC data only, in an isolated environment:
  *
- *   GET  /                        -> index.html (the prototype)
+ *   GET  /                        -> index.html (public homepage)
+ *   GET  /app.html                -> authenticated app entry (localhost dev loader)
  *   GET  /<file>                  -> static files under the repo root
  *   GET  /api/assessments/battery -> the GAA protocol text (read-only,
  *                                    from the real server/assessment-battery.js)

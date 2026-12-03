@@ -44,13 +44,18 @@ const JORDAN = { 'X-Dev-Role': 'coach', 'X-Dev-User': 'dev-coach-jordan' };
 const PARENT_YOUTH = { 'X-Dev-Role': 'parent', 'X-Dev-User': 'dev-parent-youth' };
 const ATHLETE_YOUTH = { 'X-Dev-Role': 'athlete', 'X-Dev-User': 'dev-athlete-youth', 'X-Dev-Athlete': Youth.athlete.id };
 
-test('serves the prototype and the assessment UI scripts', async () => {
+test('serves the public homepage, app loader, and assessment UI scripts', async () => {
   const index = await fetch(base + '/');
   assert.equal(index.status, 200);
   const html = await index.text();
-  assert.ok(html.includes('THE PROGRAM OS'), 'index loads the prototype');
-  assert.ok(html.includes('assessment-ui/assessment-ui.js'), 'index loads the UI module');
-  assert.ok(html.includes('assessment-ui/assessment-client.js'), 'index loads the transport adapter');
+  assert.ok(html.includes('Assessment-Driven Athletic Development'), 'root serves the public homepage');
+  assert.ok(html.includes('./app.html'), 'homepage links to the authenticated app entry');
+  const app = await fetch(base + '/app.html');
+  assert.equal(app.status, 200);
+  const appHtml = await app.text();
+  assert.ok(appHtml.includes('THE%20PROGRAM%20OS.html'), 'app entry loads the prototype');
+  assert.ok(appHtml.includes('assessment-ui/assessment-ui.js'), 'app entry loads the UI module');
+  assert.ok(appHtml.includes('assessment-ui/assessment-client.js'), 'app entry loads the transport adapter');
   const clientJs = await fetch(base + '/assessment-ui/assessment-client.js');
   assert.equal(clientJs.status, 200);
   const uiJs = await fetch(base + '/assessment-ui/assessment-ui.js');
