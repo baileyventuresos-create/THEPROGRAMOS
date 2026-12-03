@@ -1,30 +1,815 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>THE PROGRAM OS</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>THE PROGRAM — Assessment-Driven Athletic Development</title>
+<meta name="description" content="The Program is an assessment-driven athletic development platform for remote athletes, coaches, teams, academies, and in-person training athletes. Measure, train, and retest every 28 days.">
+<link rel="canonical" href="./">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+/* THE PROGRAM public homepage.
+ * Brand tokens mirror the authenticated application: ink, off-white,
+ * tape yellow, Archivo / Public Sans / JetBrains Mono, square corners
+ * and hairline rules. This is a public information surface only: no
+ * athlete data, no dev headers, no plan fetch, and no live checkout. */
+:root{
+  --bg:#ECEEED; --surface:#F8F9F8; --sunk:#E2E5E3; --ink:#121514; --muted:#4F5954;
+  --line:#C7CDCA; --line-strong:#8E9893; --tape:#F2C300; --tape-ink:#121514;
+  --dark:#121514; --dark-2:#1B201E; --dark-ink:#ECEEED; --dark-muted:#A9B3AE;
+  --ok:#2B7349; --focus:#7A5C00;
+  --display:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Public Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E1110; --surface:#161A19; --sunk:#1D2221; --ink:#E7EBE9; --muted:#A7B1AC;
+    --line:#2A312F; --line-strong:#55615B; --dark:#080A09; --dark-2:#121614;
+    --dark-ink:#ECEEED; --dark-muted:#A9B3AE; --ok:#5FC98D; --focus:#F2C300;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.58;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--tape);color:var(--tape-ink);padding:10px 14px;font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase}
+.skip:focus{top:12px}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+.disp{font-family:var(--display);font-stretch:72%;font-weight:850;text-transform:uppercase;line-height:.96;letter-spacing:.004em;text-wrap:balance}
+.eyebrow{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";display:inline-block;width:22px;height:3px;background:var(--tape);vertical-align:middle;margin-right:9px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-in{min-height:68px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:0 0 auto}
+.wordmark{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:25px;line-height:1;letter-spacing:.01em;white-space:nowrap}
+.wordmark span{display:inline-block;background:var(--ink);color:var(--bg);padding:2px 5px 1px;margin-right:3px}
+.brand-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+.main-nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.main-nav a{text-decoration:none;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;padding:9px 10px;color:var(--muted)}
+.main-nav a:hover{color:var(--ink);background:var(--sunk)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px 16px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1.2;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--sunk)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{opacity:.88}
+.btn.tape{background:var(--tape);border-color:var(--tape);color:var(--tape-ink)}
+.btn.tape:hover{filter:brightness(.96)}
+.btn.light{border-color:var(--dark-ink);color:var(--dark-ink)}
+.btn.light:hover{background:var(--dark-2)}
+.btn.sm{min-height:36px;padding:7px 11px;font-size:10px}
+.menu-button{display:none;margin-left:auto;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:8px 11px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+.mobile-nav{display:none;border-top:1px solid var(--line);background:var(--surface);padding:10px 20px 16px}
+.mobile-nav.open{display:grid;gap:2px}
+.mobile-nav a{text-decoration:none;padding:10px 4px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.mobile-nav a:last-child{border-bottom:0}
+
+/* Hero */
+.hero{border-bottom:1px solid var(--line);background:
+  linear-gradient(90deg,transparent 0,transparent calc(100% - 1px),var(--line) calc(100% - 1px)) 0 0/25% 100%,
+  var(--bg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(420px,.98fr);gap:52px;align-items:center;padding:58px 0 52px}
+.hero-copy h1{font-size:clamp(42px,5vw,64px);margin:14px 0 18px;max-width:11ch}
+.hero-copy h1 em{font-style:normal;box-shadow:inset 0 -.18em 0 var(--tape)}
+.lede{font-size:18px;line-height:1.62;color:var(--muted);max-width:62ch;margin:0}
+.lede strong{color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--surface);margin-top:30px}
+.hero-fact{padding:14px 16px;border-right:1px solid var(--line)}
+.hero-fact:last-child{border-right:0}
+.hero-fact b{display:block;font-family:var(--display);font-stretch:75%;font-size:25px;line-height:1;text-transform:uppercase}
+.hero-fact span{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.4}
+.product-panel{background:var(--dark);color:var(--dark-ink);border:1px solid var(--dark);box-shadow:14px 14px 0 var(--tape)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;border-bottom:1px solid #343B38}
+.panel-title{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.panel-badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tape-ink);background:var(--tape);padding:4px 7px;font-weight:700}
+.cycle-strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #343B38}
+.cycle-strip div{padding:13px 14px;border-right:1px solid #343B38}
+.cycle-strip div:last-child{border-right:0}
+.cycle-strip small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dark-muted);text-transform:uppercase}
+.cycle-strip b{display:block;margin-top:3px;font-family:var(--display);font-stretch:78%;font-size:16px;text-transform:uppercase}
+.panel-body{display:grid;grid-template-columns:1.08fr .92fr;min-height:300px}
+.trend{padding:20px;border-right:1px solid #343B38}
+.trend h2,.battery h2{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dark-muted);margin:0 0 16px}
+.trend svg{display:block;width:100%;height:auto}
+.trend-caption{margin:12px 0 0;color:var(--dark-muted);font-size:12px}
+.battery{padding:20px}
+.battery ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.battery li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #2A302D;font-size:12.5px}
+.battery li span:last-child{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tape)}
+.panel-foot{display:flex;gap:12px;align-items:flex-start;padding:15px 18px;border-top:1px solid #343B38;color:var(--dark-muted);font-size:12.5px}
+.panel-foot::before{content:"";flex:0 0 8px;width:8px;height:8px;background:var(--tape);margin-top:6px}
+
+/* Sections */
+section{padding:62px 0}
+.section-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(320px,.65fr);gap:42px;align-items:end;margin-bottom:30px}
+.section-head h2{font-size:clamp(31px,3.7vw,44px);margin:10px 0 0;max-width:15ch}
+.section-head p{margin:0;color:var(--muted);font-size:16px}
+.audience-section{background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--bg)}
+.tab{appearance:none;border:0;border-right:1px solid var(--line);background:transparent;color:var(--muted);padding:17px 18px;text-align:left;cursor:pointer}
+.tab:last-child{border-right:0}
+.tab small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;margin-bottom:5px}
+.tab b{font-family:var(--display);font-stretch:78%;font-size:19px;line-height:1.05;text-transform:uppercase}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab[aria-selected="true"] small{color:var(--tape)}
+.tab-panel{border:1px solid var(--line);border-top:0;background:var(--bg);padding:30px}
+.tab-panel[hidden]{display:none}
+.panel-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:42px}
+.panel-grid h3{font-size:clamp(27px,3vw,38px);margin:0 0 12px;max-width:16ch}
+.panel-grid p{color:var(--muted);margin:0;max-width:58ch}
+.check-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.check-list li{position:relative;padding:11px 0 11px 24px;border-bottom:1px solid var(--line);font-size:14px}
+.check-list li::before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;background:var(--tape)}
+.check-list strong{display:block;font-size:14.5px}
+.check-list span{color:var(--muted);font-size:13px}
+
+.method{background:var(--dark);color:var(--dark-ink)}
+.method .eyebrow{color:var(--dark-muted)}
+.method .section-head p{color:var(--dark-muted)}
+.method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #343B38}
+.method-step{padding:24px;border-right:1px solid #343B38;min-height:208px}
+.method-step:last-child{border-right:0}
+.method-step .num{font-family:var(--mono);font-size:11px;color:var(--tape);letter-spacing:.12em}
+.method-step h3{font-family:var(--display);font-stretch:78%;font-size:24px;line-height:1;text-transform:uppercase;margin:34px 0 10px}
+.method-step p{color:var(--dark-muted);font-size:14px;margin:0}
+.gaa-row{display:grid;grid-template-columns:280px 1fr;gap:34px;margin-top:34px;padding-top:28px;border-top:1px solid #343B38}
+.gaa-row h3{font-family:var(--display);font-stretch:78%;font-size:25px;text-transform:uppercase;margin:0}
+.test-list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#343B38;border:1px solid #343B38;margin:0;padding:0}
+.test-list li{background:var(--dark-2);padding:13px 14px;font-size:13px}
+.test-list small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dark-muted);margin-top:3px}
+.disclosure{margin-top:24px;border-left:4px solid var(--tape);background:var(--dark-2);padding:15px 18px;color:var(--dark-muted);font-size:13.5px}
+.disclosure strong{color:var(--dark-ink)}
+
+.capability-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cap-card{background:var(--surface);border:1px solid var(--line);padding:24px;min-height:228px}
+.cap-card .index{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.cap-card h3{font-family:var(--display);font-stretch:78%;font-size:23px;line-height:1.05;text-transform:uppercase;margin:28px 0 10px}
+.cap-card p{color:var(--muted);font-size:14px;margin:0}
+.cap-card ul{margin:16px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+.cap-card li+li{margin-top:5px}
+.progress-band{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;margin-top:16px;border:1px solid var(--line);background:var(--surface)}
+.progress-copy{padding:30px;border-right:1px solid var(--line)}
+.progress-copy h3{font-size:31px;margin:8px 0 12px}
+.progress-copy p{color:var(--muted);margin:0}
+.progress-visual{padding:26px;background:var(--sunk)}
+.progress-visual svg{display:block;width:100%;height:auto}
+.progress-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.progress-legend span::before{content:"";display:inline-block;width:18px;height:3px;background:var(--ink);vertical-align:middle;margin-right:7px}
+.progress-legend span:nth-child(2)::before{background:var(--tape)}
+.progress-legend span:last-child::before{display:none}
+
+.pathways{background:var(--surface);border-block:1px solid var(--line)}
+.sport-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);background:var(--bg)}
+.sport{padding:20px;border-right:1px solid var(--line);min-height:134px}
+.sport:last-child{border-right:0}
+.sport small{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.sport h3{font-family:var(--display);font-stretch:72%;font-size:25px;line-height:1;text-transform:uppercase;margin:28px 0 8px}
+.sport p{color:var(--muted);font-size:13px;margin:0}
+.pathway-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.path-card{border:1px solid var(--line);background:var(--bg);padding:24px}
+.path-card h3{font-family:var(--display);font-stretch:78%;font-size:22px;text-transform:uppercase;margin:24px 0 9px}
+.path-card p{color:var(--muted);font-size:14px;margin:0}
+
+.membership-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;margin-bottom:24px}
+.membership-head h2{font-size:clamp(31px,3.7vw,44px);margin:10px 0 0}
+.membership-head p{color:var(--muted);max-width:68ch;margin:12px 0 0}
+.billing-toggle{display:flex;border:1px solid var(--ink);background:var(--surface)}
+.billing-toggle button{border:0;background:transparent;color:var(--muted);padding:11px 15px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.billing-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.preview-note{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line-strong);background:var(--surface);padding:16px 18px;margin-bottom:18px}
+.preview-note::before{content:"PREVIEW";flex:0 0 auto;background:var(--tape);color:var(--tape-ink);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;padding:4px 7px}
+.preview-note p{margin:0;color:var(--muted);font-size:13.5px}
+.preview-note strong{color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);padding:24px;min-height:338px}
+.plan.featured{border-color:var(--ink);box-shadow:inset 0 5px 0 var(--tape)}
+.plan-audience{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.plan h3{font-family:var(--display);font-stretch:78%;font-size:25px;line-height:1;text-transform:uppercase;margin:9px 0 16px}
+.price{display:flex;align-items:baseline;gap:7px;font-family:var(--mono)}
+.price strong{font-size:34px;line-height:1;letter-spacing:-.04em}
+.price span{color:var(--muted);font-size:12px}
+.plan-summary{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+.plan ul{list-style:none;margin:18px 0 22px;padding:0}
+.plan li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.plan li:last-child{border-bottom:0}
+.plan-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.in-person{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;margin-top:16px;background:var(--dark);color:var(--dark-ink);padding:24px}
+.in-person .amount{font-family:var(--display);font-stretch:75%;font-size:42px;line-height:1}
+.in-person h3{font-family:var(--display);font-stretch:78%;font-size:23px;text-transform:uppercase;margin:0 0 5px}
+.in-person p{color:var(--dark-muted);margin:0;font-size:14px}
+.in-person .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tape)}
+
+.access{background:var(--dark);color:var(--dark-ink)}
+.access-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.75fr);gap:54px;align-items:center}
+.access .eyebrow{color:var(--dark-muted)}
+.access h2{font-size:clamp(33px,4vw,48px);margin:12px 0 16px;max-width:14ch}
+.access p{color:var(--dark-muted);max-width:62ch;margin:0}
+.access-card{background:var(--dark-2);border:1px solid #343B38;padding:26px}
+.access-card h3{font-family:var(--display);font-stretch:78%;font-size:24px;text-transform:uppercase;margin:0 0 10px}
+.access-card p{font-size:14px;margin-bottom:20px}
+.access-card .btn{width:100%}
+.access-points{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px;color:var(--dark-muted);font-size:13.5px}
+.access-points li{padding-left:22px;position:relative}
+.access-points li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;background:var(--tape)}
+
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+details{background:var(--surface);border:1px solid var(--line);padding:20px 22px}
+summary{cursor:pointer;font-family:var(--display);font-stretch:80%;font-size:19px;font-weight:800;text-transform:uppercase}
+details p{color:var(--muted);font-size:14px;margin:12px 0 0}
+footer{background:var(--dark);color:var(--dark-muted);padding:42px 0}
+.footer-grid{display:grid;grid-template-columns:1fr auto;gap:34px;align-items:start}
+footer .wordmark{color:var(--dark-ink)}
+footer .wordmark span{background:var(--dark-ink);color:var(--dark)}
+footer p{max-width:72ch;font-size:12.5px;margin:16px 0 0}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.footer-links a{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;border:1px solid #343B38;padding:8px 10px}
+.footer-links a:hover{color:var(--dark-ink);background:var(--dark-2)}
+
+@media (max-width:1020px){
+  .brand-tag{display:none}
+  .main-nav a{padding-inline:7px}
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .product-panel{max-width:760px}
+  .method-grid{grid-template-columns:repeat(2,1fr)}
+  .method-step:nth-child(2){border-right:0}
+  .method-step:nth-child(-n+2){border-bottom:1px solid #343B38}
+  .test-list{grid-template-columns:repeat(2,1fr)}
+  .sport-grid{grid-template-columns:repeat(3,1fr)}
+  .sport{border-bottom:1px solid var(--line)}
+  .sport:nth-child(3){border-right:0}
+  .sport:nth-child(4),.sport:nth-child(5){border-bottom:0}
+  .plans{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:820px){
+  .wrap{width:calc(100% - 32px)}
+  .main-nav{display:none}
+  .menu-button{display:block}
+  .header-in{min-height:62px}
+  .wordmark{font-size:22px}
+  section{padding:46px 0}
+  .hero-grid{padding:40px 0 42px}
+  .hero-copy h1{font-size:clamp(42px,12vw,58px)}
+  .lede{font-size:16.5px}
+  .section-head,.panel-grid,.progress-band,.access-grid{grid-template-columns:1fr}
+  .section-head{gap:14px}
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .tab:nth-child(2){border-right:0}
+  .tab:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .tab-panel{padding:24px 20px}
+  .check-list{grid-template-columns:1fr}
+  .capability-grid,.pathway-grid,.faq-grid{grid-template-columns:1fr}
+  .cap-card{min-height:0}
+  .progress-copy{border-right:0;border-bottom:1px solid var(--line)}
+  .gaa-row{grid-template-columns:1fr;gap:18px}
+  .membership-head{grid-template-columns:1fr}
+  .billing-toggle{width:max-content;max-width:100%}
+  .in-person{grid-template-columns:1fr;gap:14px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-links{justify-content:flex-start}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  .hero-facts{grid-template-columns:1fr}
+  .hero-fact{border-right:0;border-bottom:1px solid var(--line)}
+  .hero-fact:last-child{border-bottom:0}
+  .cta-row .btn{flex:1 1 100%}
+  .product-panel{box-shadow:8px 8px 0 var(--tape)}
+  .cycle-strip{grid-template-columns:repeat(2,1fr)}
+  .cycle-strip div:nth-child(2){border-right:0}
+  .cycle-strip div:nth-child(-n+2){border-bottom:1px solid #343B38}
+  .panel-body{grid-template-columns:1fr}
+  .trend{border-right:0;border-bottom:1px solid #343B38}
+  .method-grid{grid-template-columns:1fr}
+  .method-step{border-right:0;border-bottom:1px solid #343B38;min-height:0}
+  .method-step:last-child{border-bottom:0}
+  .method-step h3{margin-top:20px}
+  .test-list{grid-template-columns:1fr}
+  .sport-grid{grid-template-columns:1fr}
+  .sport{border-right:0;border-bottom:1px solid var(--line);min-height:0}
+  .sport:last-child{border-bottom:0}
+  .sport h3{margin-top:16px}
+  .plans{grid-template-columns:1fr}
+  .plan{min-height:0}
+  .preview-note{display:block}
+  .preview-note::before{display:inline-block;margin-bottom:10px}
+  .billing-toggle{width:100%}
+  .billing-toggle button{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
 </head>
 <body>
-  <p id="loading" style="font:16px system-ui;padding:24px">Loading THE PROGRAM OS…</p>
-  <script>
-  (async function(){
-    try {
-      const res = await fetch('./THE%20PROGRAM%20OS.html', {cache:'no-store'});
-      if (!res.ok) throw new Error('Prototype source returned '+res.status);
-      let html = await res.text();
-      const marker = 'boot();';
-      const at = html.lastIndexOf(marker);
-      if (at < 0) throw new Error('OS boot marker not found');
-     html = html.slice(0, at) + '<\/script><script src="./launch60-overrides.js"><\/script><script src="./launch60-corrections.js"><\/script><script src="./field-tested-drills.js"><\/script><script src="./saas-ui/supabase-config.js"><\/script><script src="./saas-ui/supabase-auth.js"><\/script><script src="./assessment-ui/assessment-client.js"><\/script><script src="./assessment-ui/assessment-ui.js"><\/script><script src="./saas-ui/saas-client.js"><\/script><script src="./saas-ui/saas-ui.js"><\/script><script>var __isLocal=(function(){try{var h=String(window.location.hostname||"").toLowerCase();return h===""||h==="localhost"||h==="127.0.0.1"||h==="[::1]"||h==="::1";}catch(e){return true;}})();var __auth=null;if(window.SupabaseAuth&&typeof window.SupabaseAuth.createSupabaseAuth==="function"){try{__auth=window.SupabaseAuth.createSupabaseAuth({});}catch(e){console.error("[auth] Supabase Auth client failed",e);}}if(window.AssessmentUI){try{window.__assessmentUI=window.AssessmentUI.createAssessmentUI({dev:__isLocal,auth:__auth});window.__assessmentUI.install();}catch(e){console.error("[assessments] UI wiring failed",e);}}if(window.SaasUI){try{window.__saasUI=window.SaasUI.createSaasUI({dev:__isLocal,auth:__auth});window.__saasUI.install();}catch(e){console.error("[saas] UI wiring failed",e);}}boot();' + html.slice(at + marker.length);
-      document.open();
-      document.write(html);
-      document.close();
-    } catch (err) {
-      document.getElementById('loading').textContent = 'THE PROGRAM OS failed to load: ' + err.message;
-      console.error(err);
-    }
-  })();
-  </script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="./" aria-label="The Program home">
+      <span class="wordmark"><span>THE</span>PROGRAM</span>
+      <span class="brand-tag">PLAY WITH PURPOSE.</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#audiences">Who it serves</a>
+      <a href="#method">Method</a>
+      <a href="#platform">Platform</a>
+      <a href="#sports">Sports</a>
+      <a href="#membership">Membership</a>
+      <a class="btn sm" href="./app.html">Log in</a>
+    </nav>
+    <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile primary">
+    <a href="#audiences">Who it serves</a>
+    <a href="#method">Method</a>
+    <a href="#platform">Platform</a>
+    <a href="#sports">Sports</a>
+    <a href="#membership">Membership</a>
+    <a href="./app.html">Log in</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Assessment-driven athletic development</div>
+        <h1 class="disp">Measure first. Train with <em>purpose.</em></h1>
+        <p class="lede">The Program connects standardized assessment, coach-authored training, and 28-day retesting in one development system for <strong>remote athletes, coaches, teams, academies, organizations, and in-person training athletes</strong>.</p>
+        <div class="cta-row">
+          <a class="btn tape" href="#membership">Explore membership</a>
+          <a class="btn" href="./app.html">Log in</a>
+          <a class="btn" href="#method">See the method</a>
+        </div>
+        <div class="hero-facts" aria-label="Program structure">
+          <div class="hero-fact"><b>8 tests</b><span>Standardized GAA assessment battery</span></div>
+          <div class="hero-fact"><b>28 days</b><span>Baseline-to-retest development cycle</span></div>
+          <div class="hero-fact"><b>130 games</b><span>Coach-assigned movement library</span></div>
+        </div>
+      </div>
+
+      <div class="product-panel" aria-label="Illustrative assessment cycle interface">
+        <div class="panel-head">
+          <span class="panel-title">Athlete development cycle</span>
+          <span class="panel-badge">Illustrative interface</span>
+        </div>
+        <div class="cycle-strip" aria-hidden="true">
+          <div><small>Day 0</small><b>Baseline</b></div>
+          <div><small>Coach</small><b>Decide</b></div>
+          <div><small>Training</small><b>Complete</b></div>
+          <div><small>Day 28</small><b>Retest</b></div>
+        </div>
+        <div class="panel-body">
+          <div class="trend">
+            <h2>Personal progress</h2>
+            <svg viewBox="0 0 360 190" role="img" aria-label="Illustrative personal progress trend from baseline to retest">
+              <defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0v36" fill="none" stroke="#343B38" stroke-width="1"/></pattern></defs>
+              <rect width="360" height="190" fill="url(#grid)"/>
+              <path d="M28 154 C92 146 118 118 176 112 S282 66 332 42" fill="none" stroke="#F2C300" stroke-width="5"/>
+              <path d="M28 164 C96 160 132 142 190 136 S292 104 332 88" fill="none" stroke="#ECEEED" stroke-width="2" stroke-dasharray="6 7"/>
+              <circle cx="28" cy="154" r="6" fill="#121514" stroke="#F2C300" stroke-width="4"/>
+              <circle cx="176" cy="112" r="6" fill="#121514" stroke="#F2C300" stroke-width="4"/>
+              <circle cx="332" cy="42" r="6" fill="#F2C300"/>
+              <text x="22" y="182" fill="#A9B3AE" font-family="JetBrains Mono,monospace" font-size="10">BASELINE</text>
+              <text x="286" y="182" fill="#A9B3AE" font-family="JetBrains Mono,monospace" font-size="10">RETEST</text>
+            </svg>
+            <p class="trend-caption">Compare baseline, previous result, and personal best against the athlete’s own history.</p>
+          </div>
+          <div class="battery">
+            <h2>GAA battery</h2>
+            <ul>
+              <li><span>10-yard sprint</span><span>Acceleration</span></li>
+              <li><span>Standing broad jump</span><span>Power</span></li>
+              <li><span>5-10-5 shuttle</span><span>Agility</span></li>
+              <li><span>Push-ups</span><span>Endurance</span></li>
+              <li><span>Side plank</span><span>Core</span></li>
+              <li><span>Single-leg balance</span><span>Balance</span></li>
+              <li><span>6-minute walk/run</span><span>Capacity</span></li>
+              <li><span>Movement assessment</span><span>Mobility</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel-foot">Assessment informs the work. The coach authors the assignment—scores never auto-prescribe training.</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="audience-section" id="audiences">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Who it serves</div>
+          <h2 class="disp">One system. Four pathways in.</h2>
+        </div>
+        <p>Whether training is remote, coach-led, organization-wide, or in person, the evidence cycle stays the same: assess, decide, train, retest.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Audience pathways">
+        <button class="tab" id="tab-athletes" type="button" role="tab" aria-selected="true" aria-controls="panel-athletes"><small>Remote</small><b>Athletes</b></button>
+        <button class="tab" id="tab-coaches" type="button" role="tab" aria-selected="false" aria-controls="panel-coaches" tabindex="-1"><small>Independent</small><b>Coaches</b></button>
+        <button class="tab" id="tab-organizations" type="button" role="tab" aria-selected="false" aria-controls="panel-organizations" tabindex="-1"><small>Teams &amp; academies</small><b>Organizations</b></button>
+        <button class="tab" id="tab-in-person" type="button" role="tab" aria-selected="false" aria-controls="panel-in-person" tabindex="-1"><small>Training</small><b>In person</b></button>
+      </div>
+
+      <div class="tab-panel" id="panel-athletes" role="tabpanel" aria-labelledby="tab-athletes">
+        <div class="panel-grid">
+          <div>
+            <h3 class="disp">Train remotely. See what changed.</h3>
+            <p>Independent athletes get a clear training assignment, a record of completed work, and progress views tied to repeated coach-administered measurements—not guesswork or generic streaks.</p>
+          </div>
+          <ul class="check-list">
+            <li><strong>Coach-authored assignments</strong><span>Training selected from 130 movement games.</span></li>
+            <li><strong>Completion history</strong><span>Record finished work and keep the record.</span></li>
+            <li><strong>Goals and feedback</strong><span>Development priorities stay visible.</span></li>
+            <li><strong>Personal trend charts</strong><span>Baseline, previous, and personal best.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-coaches" role="tabpanel" aria-labelledby="tab-coaches" hidden>
+        <div class="panel-grid">
+          <div>
+            <h3 class="disp">Coach the athlete, not the spreadsheet.</h3>
+            <p>Coaches manage their own athletes through roster tools, invitations, standardized assessments, assignments, and progress review in one operating system.</p>
+          </div>
+          <ul class="check-list">
+            <li><strong>Roster and invitations</strong><span>Bring athletes into your coaching environment.</span></li>
+            <li><strong>Assessment workflow</strong><span>Run and record the 8-test GAA battery.</span></li>
+            <li><strong>Assignment control</strong><span>Choose the work and set the dose.</span></li>
+            <li><strong>Progress evidence</strong><span>Review completions and 28-day change.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-organizations" role="tabpanel" aria-labelledby="tab-organizations" hidden>
+        <div class="panel-grid">
+          <div>
+            <h3 class="disp">A shared standard across every roster.</h3>
+            <p>Teams, clubs, academies, and athletic organizations can coordinate multiple coaches and athlete groups without losing a consistent assessment and development process.</p>
+          </div>
+          <ul class="check-list">
+            <li><strong>Multi-coach structure</strong><span>Coaches operate inside one organization.</span></li>
+            <li><strong>Roster bands</strong><span>Capacity organized by athlete volume.</span></li>
+            <li><strong>Organization overview</strong><span>See the development system at a glance.</span></li>
+            <li><strong>Managed invitations</strong><span>Bring coaches and athletes in deliberately.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-in-person" role="tabpanel" aria-labelledby="tab-in-person" hidden>
+        <div class="panel-grid">
+          <div>
+            <h3 class="disp">In-person training, connected between sessions.</h3>
+            <p>Athletes participating in The Program’s in-person training keep their assessments, assignments, completions, and progress in the same platform used by their coach.</p>
+          </div>
+          <ul class="check-list">
+            <li><strong>Baseline and retest</strong><span>Measurements recorded under coach supervision.</span></li>
+            <li><strong>Between-session work</strong><span>Assignments remain visible after training.</span></li>
+            <li><strong>Full platform access</strong><span>Included with in-person membership.</span></li>
+            <li><strong>No double charge</strong><span>Platform access is not billed again.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">The method</div>
+          <h2 class="disp">Test. Train. Retest. Every 28 days.</h2>
+        </div>
+        <p>The Program starts with measurement, keeps the coach in control of training decisions, and returns to the same standardized battery to examine change.</p>
+      </div>
+      <div class="method-grid">
+        <article class="method-step"><div class="num">01 / BASELINE</div><h3>Measure</h3><p>A coach administers and verifies the standardized 8-test GAA battery under consistent protocols.</p></article>
+        <article class="method-step"><div class="num">02 / DECISION</div><h3>Interpret</h3><p>The coach reviews the evidence and decides what the athlete needs next. Scores do not generate the plan.</p></article>
+        <article class="method-step"><div class="num">03 / TRAINING</div><h3>Assign</h3><p>The coach authors assignments from 130 movement games and sets the training dose for the cycle.</p></article>
+        <article class="method-step"><div class="num">04 / RETEST</div><h3>Compare</h3><p>After 28 days, the athlete repeats the battery and compares the result with their own baseline and history.</p></article>
+      </div>
+      <div class="gaa-row">
+        <div>
+          <h3>General Athletic Assessment</h3>
+          <p class="small" style="color:var(--dark-muted)">Eight field tests covering acceleration, power, agility, muscular endurance, core endurance, balance, cardiovascular capacity, and mobility.</p>
+        </div>
+        <ul class="test-list" aria-label="GAA battery tests">
+          <li>10-yard sprint<small>Acceleration</small></li>
+          <li>Standing broad jump<small>Power</small></li>
+          <li>5-10-5 shuttle<small>Agility</small></li>
+          <li>Push-ups<small>Muscular endurance</small></li>
+          <li>Side plank<small>Core endurance</small></li>
+          <li>Single-leg balance<small>Balance</small></li>
+          <li>6-minute walk/run<small>Cardiovascular</small></li>
+          <li>Movement assessment<small>Mobility</small></li>
+        </ul>
+      </div>
+      <div class="disclosure"><strong>Measurement standard:</strong> GAA is not yet field-validated. Results are coach-recorded measurements only—not norms, percentiles, rankings, diagnoses, or automatic training prescriptions.</div>
+    </div>
+  </section>
+
+  <section id="platform">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Platform capabilities</div>
+          <h2 class="disp">Development you can operate and review.</h2>
+        </div>
+        <p>Assessment, assignments, completion history, feedback, and pathways stay connected, so each 28-day cycle begins with evidence from the last one.</p>
+      </div>
+      <div class="capability-grid">
+        <article class="cap-card">
+          <div class="index">01 / TRAINING</div>
+          <h3>Coach-authored development</h3>
+          <p>Assignments are built by the coach from the 130-game movement library, with the dose set for the athlete and cycle.</p>
+          <ul><li>Remote and in-person assignments</li><li>Completion recording</li><li>Training history</li></ul>
+        </article>
+        <article class="cap-card">
+          <div class="index">02 / COACHING</div>
+          <h3>Roster-to-retest workflow</h3>
+          <p>Coaches manage athletes, invitations, assessments, assignments, and progress without separating measurement from training.</p>
+          <ul><li>Athlete roster</li><li>Assessment records</li><li>Goals and coach feedback</li></ul>
+        </article>
+        <article class="cap-card">
+          <div class="index">03 / ORGANIZATION</div>
+          <h3>Consistency at scale</h3>
+          <p>Organizations coordinate multiple coaches and roster bands while keeping athletes on a shared development standard.</p>
+          <ul><li>Multi-coach access</li><li>Organization overview</li><li>Invitation management</li></ul>
+        </article>
+      </div>
+
+      <div class="progress-band">
+        <div class="progress-copy">
+          <div class="eyebrow">Athlete progress</div>
+          <h3 class="disp">Progress against your own baseline.</h3>
+          <p>Trend charts, goals, feedback, completions, and assessment history give athletes and coaches a clear view of development over time. The comparison is personal—not a public ranking.</p>
+        </div>
+        <div class="progress-visual" aria-label="Illustrative athlete progress chart">
+          <svg viewBox="0 0 720 250" role="img" aria-label="Illustrative trend chart comparing baseline, previous result, and personal best">
+            <defs><pattern id="light-grid" width="45" height="42" patternUnits="userSpaceOnUse"><path d="M45 0H0v42" fill="none" stroke="#C7CDCA" stroke-width="1"/></pattern></defs>
+            <rect width="720" height="250" fill="url(#light-grid)"/>
+            <path d="M42 202 C150 194 210 158 330 148 S560 82 678 48" fill="none" stroke="#121514" stroke-width="5"/>
+            <path d="M42 216 C170 210 250 184 380 176 S590 126 678 104" fill="none" stroke="#F2C300" stroke-width="5"/>
+            <circle cx="42" cy="202" r="7" fill="#F8F9F8" stroke="#121514" stroke-width="4"/>
+            <circle cx="330" cy="148" r="7" fill="#F8F9F8" stroke="#121514" stroke-width="4"/>
+            <circle cx="678" cy="48" r="7" fill="#121514"/>
+            <text x="36" y="240" fill="#59625E" font-family="JetBrains Mono,monospace" font-size="11">BASELINE</text>
+            <text x="286" y="240" fill="#59625E" font-family="JetBrains Mono,monospace" font-size="11">PREVIOUS</text>
+            <text x="594" y="240" fill="#59625E" font-family="JetBrains Mono,monospace" font-size="11">PERSONAL BEST</text>
+          </svg>
+          <div class="progress-legend"><span>Assessment trend</span><span>Training completion</span><span>Illustrative interface</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pathways" id="sports">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Sport pathways</div>
+          <h2 class="disp">A shared core. Sport-specific measurement.</h2>
+        </div>
+        <p>Five sport pathways build on the same GAA core, with sport-specific measured tests and development goals layered into the athlete’s record.</p>
+      </div>
+      <div class="sport-grid" aria-label="Sport-specific verticals">
+        <article class="sport"><small>Pathway 01</small><h3>Soccer</h3><p>GAA core plus soccer-specific measured tests.</p></article>
+        <article class="sport"><small>Pathway 02</small><h3>Baseball</h3><p>GAA core plus baseball-specific measured tests.</p></article>
+        <article class="sport"><small>Pathway 03</small><h3>Basketball</h3><p>GAA core plus basketball-specific measured tests.</p></article>
+        <article class="sport"><small>Pathway 04</small><h3>Football</h3><p>GAA core plus football-specific measured tests.</p></article>
+        <article class="sport"><small>Pathway 05</small><h3>Flag football</h3><p>GAA core plus flag-football measured tests.</p></article>
+      </div>
+      <div class="pathway-grid">
+        <article class="path-card">
+          <div class="eyebrow">Prospect profiles</div>
+          <h3>Private by default</h3>
+          <p>Prospect profiles require athlete and coach approval before sharing. Guardian consent is also required for minors.</p>
+        </article>
+        <article class="path-card">
+          <div class="eyebrow">Controlled sharing</div>
+          <h3>Revocable private links</h3>
+          <p>Approved profiles are shared through private links that can be revoked, rather than published as public athlete pages.</p>
+        </article>
+        <article class="path-card">
+          <div class="eyebrow">Recruitment</div>
+          <h3>Coach-managed CRM</h3>
+          <p>Coaches can organize recruitment contacts, opportunities, notes, referrals, and follow-ups alongside athlete development.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="membership">
+    <div class="wrap">
+      <div class="membership-head">
+        <div>
+          <div class="eyebrow">Membership preview</div>
+          <h2 class="disp">Options for athletes, coaches, and organizations.</h2>
+          <p>Research-based membership structure with roster bands for coaches and organizations. Annual pricing follows a 10× monthly structure.</p>
+        </div>
+        <div class="billing-toggle" role="group" aria-label="Membership billing period">
+          <button id="billing-monthly" type="button" aria-pressed="true">Monthly</button>
+          <button id="billing-annual" type="button" aria-pressed="false">Annual</button>
+        </div>
+      </div>
+
+      <div class="preview-note">
+        <p><strong>Online registration and checkout are not active yet.</strong> This is a preview of the proposed membership structure; final pricing requires approval before launch. During rollout, new accounts are activated through The Program, a coach, or an organization invitation.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-audience">Athlete</div><h3>Athlete Free</h3>
+          <div class="price"><strong data-monthly="$0" data-annual="$0">$0</strong><span data-monthly-suffix="forever" data-annual-suffix="forever">forever</span></div>
+          <p class="plan-summary">A focused entry point for athletes connected to a coach.</p>
+          <ul><li>1 training day per week</li><li>90-day history display</li><li>1 coach link</li><li>Assessment results and progress</li></ul>
+          <div class="plan-foot">Preview structure</div>
+        </article>
+        <article class="plan featured">
+          <div class="plan-audience">Athlete</div><h3>Athlete Remote</h3>
+          <div class="price"><strong data-monthly="$14.99" data-annual="$149">$14.99</strong><span data-monthly-suffix="/ month" data-annual-suffix="/ year">/ month</span></div>
+          <p class="plan-summary">Full remote development access for independent athletes.</p>
+          <ul><li>Unlimited training days</li><li>Full history display</li><li>Unlimited coach links</li><li>Goals, feedback, and trend charts</li></ul>
+          <div class="plan-foot">Preview structure</div>
+        </article>
+        <article class="plan">
+          <div class="plan-audience">Coach</div><h3>Coach Starter</h3>
+          <div class="price"><strong data-monthly="$29" data-annual="$290">$29</strong><span data-monthly-suffix="/ month" data-annual-suffix="/ year">/ month</span></div>
+          <p class="plan-summary">For a coach building a measured development roster.</p>
+          <ul><li>1 coach</li><li>Up to 15 athletes</li><li>$2 per additional athlete / month</li><li>GAA battery and assignments included</li><li>Planned 14-day trial structure</li></ul>
+          <div class="plan-foot">Preview structure</div>
+        </article>
+        <article class="plan">
+          <div class="plan-audience">Coach</div><h3>Coach Pro</h3>
+          <div class="price"><strong data-monthly="$79" data-annual="$790">$79</strong><span data-monthly-suffix="/ month" data-annual-suffix="/ year">/ month</span></div>
+          <p class="plan-summary">For growing coaching practices and larger rosters.</p>
+          <ul><li>Up to 3 coaches</li><li>Up to 50 athletes</li><li>$1.50 per additional athlete / month</li><li>Roster, assessment, and progress tools</li><li>Planned 14-day trial structure</li></ul>
+          <div class="plan-foot">Preview structure</div>
+        </article>
+        <article class="plan">
+          <div class="plan-audience">Organization</div><h3>Team / Academy</h3>
+          <div class="price"><strong data-monthly="$199" data-annual="$1,990">$199</strong><span data-monthly-suffix="/ month" data-annual-suffix="/ year">/ month</span></div>
+          <p class="plan-summary">For teams, clubs, and academies coordinating multiple coaches.</p>
+          <ul><li>Unlimited coaches</li><li>Up to 150 athletes</li><li>$1.50 per additional athlete / month</li><li>Organization overview and invitations</li><li>Planned 14-day trial structure</li></ul>
+          <div class="plan-foot">Preview structure</div>
+        </article>
+        <article class="plan">
+          <div class="plan-audience">Organization</div><h3>Academy Scale</h3>
+          <div class="price"><strong data-monthly="$349" data-annual="$3,490">$349</strong><span data-monthly-suffix="/ month" data-annual-suffix="/ year">/ month</span></div>
+          <p class="plan-summary">For larger academies and multi-team organizations.</p>
+          <ul><li>Unlimited coaches</li><li>Up to 400 athletes</li><li>$1.25 per additional athlete / month</li><li>Organization overview and invitations</li><li>Planned 14-day trial structure</li></ul>
+          <div class="plan-foot">Preview structure</div>
+        </article>
+      </div>
+
+      <div class="in-person">
+        <div class="amount">$149<span class="small">/mo</span></div>
+        <div>
+          <h3>In-person membership</h3>
+          <p>Athletes in The Program’s in-person training receive full platform access included with membership—no separate platform charge and no double billing.</p>
+        </div>
+        <div class="tag">Platform included</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="access" id="access">
+    <div class="wrap access-grid">
+      <div>
+        <div class="eyebrow">Account access</div>
+        <h2 class="disp">Already part of The Program?</h2>
+        <p>Use your existing account to enter the authenticated application. Athletes, coaches, organizations, and in-person members all work inside the same system.</p>
+        <ul class="access-points">
+          <li>Existing users sign in with email and password.</li>
+          <li>New accounts are activated by invitation during rollout.</li>
+          <li>Guardian consent applies where required for minor athletes.</li>
+        </ul>
+      </div>
+      <div class="access-card">
+        <h3>Member login</h3>
+        <p>Continue to the secure application entry. Your role determines the workspace you see after sign-in.</p>
+        <a class="btn tape" href="./app.html">Log in to The Program</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Questions</div>
+          <h2 class="disp" id="faq-heading">Clear before you begin.</h2>
+        </div>
+        <p>What the platform does, what it does not claim, and how access works during rollout.</p>
+      </div>
+      <div class="faq-grid">
+        <details>
+          <summary>Does the assessment prescribe training?</summary>
+          <p>No. Assessment results inform the coach. Training assignments are always coach-authored; scores never auto-prescribe the work.</p>
+        </details>
+        <details>
+          <summary>Are athletes ranked against each other?</summary>
+          <p>No. Progress is presented against the athlete’s own baseline and history. GAA results are not norms, percentiles, rankings, or diagnoses.</p>
+        </details>
+        <details>
+          <summary>Can I register or subscribe online today?</summary>
+          <p>Not yet. Online registration and checkout are not active, and the membership prices shown are a preview structure pending final approval. New accounts are activated through The Program, a coach, or an organization invitation during rollout.</p>
+        </details>
+        <details>
+          <summary>Are prospect profiles public?</summary>
+          <p>No. Profiles are private by default and require athlete and coach approval before sharing, plus guardian consent for minors. Approved sharing uses revocable private links.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <span class="wordmark"><span>THE</span>PROGRAM</span>
+      <p>PLAY WITH PURPOSE. Assessment results are coach-recorded measurements from a standardized field battery that is not yet field-validated. Training assignments are coach-authored.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#method">Method</a>
+      <a href="#sports">Sports</a>
+      <a href="#membership">Membership</a>
+      <a href="./app.html">Log in</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var menuButton=document.getElementById('menu-button');
+  var mobileNav=document.getElementById('mobile-nav');
+  if(menuButton&&mobileNav){
+    menuButton.addEventListener('click',function(){
+      var open=mobileNav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded',open?'true':'false');
+      menuButton.textContent=open?'Close':'Menu';
+    });
+    mobileNav.addEventListener('click',function(event){
+      if(event.target.closest('a')){
+        mobileNav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded','false');
+        menuButton.textContent='Menu';
+      }
+    });
+  }
+
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab,focus){
+    tabs.forEach(function(item){
+      var selected=item===tab;
+      item.setAttribute('aria-selected',selected?'true':'false');
+      item.tabIndex=selected?0:-1;
+      var panel=document.getElementById(item.getAttribute('aria-controls'));
+      if(panel) panel.hidden=!selected;
+    });
+    if(focus) tab.focus();
+  }
+  tabs.forEach(function(tab,index){
+    tab.addEventListener('click',function(){selectTab(tab,false);});
+    tab.addEventListener('keydown',function(event){
+      var next=null;
+      if(event.key==='ArrowRight') next=tabs[(index+1)%tabs.length];
+      if(event.key==='ArrowLeft') next=tabs[(index-1+tabs.length)%tabs.length];
+      if(event.key==='Home') next=tabs[0];
+      if(event.key==='End') next=tabs[tabs.length-1];
+      if(next){event.preventDefault();selectTab(next,true);}
+    });
+  });
+
+  var monthly=document.getElementById('billing-monthly');
+  var annual=document.getElementById('billing-annual');
+  function setBilling(period){
+    document.querySelectorAll('[data-monthly]').forEach(function(el){
+      el.textContent=period==='annual'?el.getAttribute('data-annual'):el.getAttribute('data-monthly');
+    });
+    document.querySelectorAll('[data-monthly-suffix]').forEach(function(el){
+      el.textContent=period==='annual'?el.getAttribute('data-annual-suffix'):el.getAttribute('data-monthly-suffix');
+    });
+    monthly.setAttribute('aria-pressed',period==='monthly'?'true':'false');
+    annual.setAttribute('aria-pressed',period==='annual'?'true':'false');
+  }
+  if(monthly&&annual){
+    monthly.addEventListener('click',function(){setBilling('monthly');});
+    annual.addEventListener('click',function(){setBilling('annual');});
+  }
+})();
+</script>
 </body>
 </html>
